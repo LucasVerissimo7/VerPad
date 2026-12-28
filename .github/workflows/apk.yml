@@ -14,6 +14,10 @@ jobs:
             rm VerPad/app/src/main/res/drawable/logo.xml
             cp logo/logo.png VerPad/app/src/main/res/drawable/logo.png
           fi
+      - name: Baixar fonte
+        run: |
+          mkdir -p VerPad/app/src/main/res/font
+          curl -fL -o VerPad/app/src/main/res/font/bebas.ttf https://github.com/google/fonts/raw/main/ofl/bebasneue/BebasNeue-Regular.ttf
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v5
